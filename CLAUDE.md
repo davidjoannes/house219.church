@@ -41,4 +41,4 @@ House219 is a church plant of Within Reach Global (WRG) for Thai university stud
 ## Photos
 - Use landscape photos on the site (not portrait), brightened and compressed. Save as `.webp` in `images/`, about 700–1200 px wide and well under 300 KB each so the page stays fast.
 - Every photo needs a short `alt` description.
-- `og-image.jpg` (1200×630) is the preview image when the link is shared on social media.
+- `og-image-v2.jpg` (1200×630) is the preview image when the link is shared on social media.
