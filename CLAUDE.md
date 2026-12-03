@@ -31,6 +31,13 @@ House219 is a church plant of Within Reach Global (WRG) for Thai university stud
 - Youthful elements: yellow highlighter on key words, the scrolling ticker band, the sideways-sliding "Identity · Purpose · Destiny" band, the rotating house mark, fade-in on scroll. All motion turns off for visitors who set "reduce motion".
 - Logo: David's house mark (slanted-top blocks) with HOUSE219 in wide-spaced caps. On the site the mark is turquoise. The vector logo files live in David's "WRG House219/Logo Final" folder, not in this repo.
 
+## Search (SEO) and the Thai page
+- `th/index.html` is a Thai copy of the page that Google can read (house219.church/th/). It is **generated**: never edit it by hand.
+- After every change to `index.html`, run `python3 tools/build_th.py` from the repo root and commit `th/index.html` together with `index.html`. If the script stops with an error, fix the markup it names.
+- The Thai page title and description live at the top of `tools/build_th.py`.
+- `index.html` holds the English title, description, `canonical`/`hreflang` links, and the "Church" structured data (JSON-LD) in the `<head>`. Keep the address and meeting times there in step with "Facts to keep consistent".
+- `robots.txt` and `sitemap.xml` sit in the repo root. Add any new page to `sitemap.xml`.
+
 ## Photos
 - Use landscape photos on the site (not portrait), brightened and compressed. Save as `.webp` in `images/`, about 700–1200 px wide and well under 300 KB each so the page stays fast.
 - Every photo needs a short `alt` description.

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://house219.church/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://house219.church/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://house219.church/th/"/>
+  </url>
+  <url>
+    <loc>https://house219.church/th/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://house219.church/"/>
+    <xhtml:link rel="alternate" hreflang="th" href="https://house219.church/th/"/>
+  </url>
+</urlset>
