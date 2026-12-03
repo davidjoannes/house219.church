@@ -14,10 +14,10 @@ House219 is a church plant of Within Reach Global (WRG) for Thai university stud
 - Tone: warm, inviting, youthful, simple. Themes: belonging and community; Identity, Purpose, Destiny.
 
 ## Facts to keep consistent
-- Name: **House219** — one word, no colon or space (the Instagram handle is @house2.19). The name comes from Ephesians 2:19.
+- Name: **House219** — one word, no colon or space (the Instagram handle is @house219.church; the old handle was @house2.19). The name comes from Ephesians 2:19.
 - Meets **Sundays, 4–6 pm** at **Red Panda Cafe**, 100 70-71 Huay Kaew Rd, in front of Chiang Mai University (CMU). Free ice cream after the service. The cafe itself is not operating on Sundays, so never mention ordering coffee, drinks, or food, or the game room, on Sundays.
 - Map button links straight to https://maps.app.goo.gl/kydpeEmPuFSHrFXv5
-- Instagram: https://www.instagram.com/house2.19/
+- Instagram: https://www.instagram.com/house219.church/
 
 ## Languages
 - English and Thai on every piece of text. The page opens in English; the EN/ไทย toggle switches language.
