@@ -17,12 +17,12 @@
 <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /* Layout idea: calm navy-and-sky bands, left-aligned type, one roofline motif repeated as the brand mark. */
 :root{
   --ground:#F4FBFA; --panel:#E0F5F2; --ink:#0D2B30; --muted:#44605F;
-  --sky:#1FC8BE; --link:#08776F; --deep:#0D2B30; --on-deep:#EAFBF8; --line:#CBE7E3;
+  --sky:#1FC8BE; --pop:#FFC94D; --link:#08776F; --deep:#0D2B30; --on-deep:#EAFBF8; --line:#CBE7E3;
   --display:'Bricolage Grotesque','Anuphan',system-ui,sans-serif;
   --body:'Anuphan',system-ui,-apple-system,'Segoe UI',sans-serif;
 }
@@ -46,13 +46,14 @@ a{color:var(--link)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
 h1,h2,h3{font-family:var(--display);line-height:1.12;margin:0;text-wrap:balance;letter-spacing:-0.02em}
 html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{line-height:1.35;letter-spacing:0}
-h1{font-size:clamp(2.3rem,6.4vw,4.2rem);font-weight:800}
-h2{font-size:clamp(1.7rem,4vw,2.5rem);font-weight:800}
+h1{font-size:clamp(2.7rem,8vw,5.6rem);font-weight:800;line-height:1.02;letter-spacing:-0.035em}
+h2{font-size:clamp(2.1rem,5.6vw,3.6rem);font-weight:800;letter-spacing:-0.03em}
 h3{font-size:1.25rem;font-weight:600}
 p{margin:0;max-width:62ch}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 section{padding:72px 0}
-.eyebrow{font-size:.8rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--link)}
+.eyebrow{font-family:'Space Mono',var(--body);font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--link)}
+html[lang="th"] .eyebrow{font-family:var(--body);letter-spacing:.04em}
 .stack{display:flex;flex-direction:column;gap:18px}
 
 /* header */
@@ -72,7 +73,7 @@ nav a:hover{color:var(--link)}
 
 /* hero */
 .hero{padding:56px 0 72px}
-.hero .wrap{display:grid;grid-template-columns:1.2fr .8fr;gap:48px;align-items:center}
+.hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center}
 .hero p{font-size:1.15rem;color:var(--muted)}
 .btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:8px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 24px;border-radius:999px;font-weight:600;text-decoration:none;border:2px solid var(--deep);background:var(--deep);color:var(--on-deep)}
@@ -100,6 +101,7 @@ html[lang="th"] .verse blockquote{line-height:1.6}
 .band{background:var(--deep);color:var(--on-deep)}
 .band .eyebrow{color:var(--sky)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:36px}
+.three h3{font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800}
 .three div{border-top:2px solid var(--sky);padding-top:18px;display:flex;flex-direction:column;gap:8px}
 .three p{color:#B5D8D4}
 
@@ -119,11 +121,48 @@ dd{margin:0;color:var(--muted)}
 .gal{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
 .ph{aspect-ratio:4/3;border-radius:16px;border:2px dashed var(--line);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:.9rem;text-align:center;padding:12px}
 
-.heroimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:28px;display:block}
+.heroimg{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;display:block}
 .photo{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:20px;display:block}
 .gal{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:170px}
 .gal img{width:100%;height:100%;object-fit:cover;border-radius:16px;display:block}
 .gal .big{grid-column:span 2;grid-row:span 2}.gal .wide{grid-column:span 2}
+
+/* youthful layer: highlights, ticker, scroll motion */
+mark.hl{color:inherit;background:linear-gradient(transparent 58%,var(--pop) 58%,var(--pop) 92%,transparent 92%) no-repeat 0 0/100% 100%;padding:0 .08em;border-radius:2px;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .15s}
+.band mark.hl,.verse mark.hl{background-image:linear-gradient(transparent 58%,rgba(255,201,77,.85) 58%,rgba(255,201,77,.85) 92%,transparent 92%)}
+html.js mark.hl{background-size:0% 100%}
+html.js mark.hl.in{background-size:100% 100%}
+.ticker{background:var(--ink);color:var(--ground);overflow:hidden;padding:14px 0;border-block:2px solid var(--sky)}
+.ticker .track{display:flex;width:max-content;animation:tick 32s linear infinite}
+.ticker span{font:700 .95rem 'Space Mono',var(--body);text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;padding-right:2.2rem}
+.ticker span b{color:var(--sky);font-weight:700;margin-right:2.2rem}
+@keyframes tick{to{transform:translateX(-50%)}}
+.slide{overflow:hidden;padding:56px 0 8px;background:var(--deep);position:relative}
+.slide .words{display:flex;gap:.35em;white-space:nowrap;font:800 clamp(3.6rem,13vw,10rem)/1 var(--display);letter-spacing:-0.04em;will-change:transform;transform:translateX(calc(var(--sx,0) * -1px))}
+.slide .o{color:transparent;-webkit-text-stroke:2px var(--sky)}
+.slide .f{color:var(--sky)}
+.slide .y{color:var(--pop)}
+.band{position:relative;overflow:hidden}
+.bigmark{position:absolute;right:-60px;top:-40px;width:min(46vw,520px);opacity:.12;pointer-events:none;transform:rotate(calc(var(--rot,0) * 1deg));transition:transform .1s linear}
+.band .wrap{position:relative}
+.badge{position:absolute;left:-18px;bottom:-22px;background:var(--pop);color:#0D2B30;font:700 .85rem 'Space Mono',var(--body);text-transform:uppercase;letter-spacing:.04em;padding:12px 16px;border-radius:14px;transform:rotate(-4deg);box-shadow:0 8px 24px rgba(13,43,48,.18);animation:bob 4s ease-in-out infinite}
+@keyframes bob{50%{transform:rotate(-2deg) translateY(-6px)}}
+.heroart{position:relative}
+.heroimg{transform:scale(calc(1 + var(--hz,0) * .06));transition:transform .1s linear}
+.heroart{overflow:visible}.heroclip{border-radius:28px;overflow:hidden}
+html.js .reveal{opacity:0;transform:translateY(32px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+html.js .reveal.in{opacity:1;transform:none}
+.gal img{transition:transform .5s ease}.gal img:hover{transform:scale(1.03)}
+.card{transition:transform .3s ease,box-shadow .3s ease}.card:hover{transform:translateY(-4px) rotate(-.5deg);box-shadow:0 14px 30px rgba(13,43,48,.12)}
+.card h3::before{content:"";display:block;width:36px;height:6px;border-radius:3px;background:var(--pop);margin-bottom:14px}
+.card:nth-child(even) h3::before{background:var(--sky)}
+.btn.pop{background:var(--pop);border-color:var(--pop);color:#0D2B30}
+@media (prefers-reduced-motion: reduce){
+  .ticker .track,.badge{animation:none}
+  html.js .reveal{opacity:1;transform:none;transition:none}
+  html.js mark.hl{background-size:100% 100%;transition:none}
+  .slide .words,.bigmark,.heroimg{transform:none!important}
+}
 /* give */
 ul.needs{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 ul.needs li{display:flex;gap:12px;align-items:baseline}
@@ -191,20 +230,22 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="stack">
       <span class="eyebrow" data-th="คริสตจักรนักศึกษา · เชียงใหม่">Student church · Chiang Mai</span>
-      <h1 data-th="บ้านฝ่ายวิญญาณสำหรับนักศึกษาในเชียงใหม่">A church home for university students in Chiang Mai.</h1>
+      <h1 data-th-html="บ้านฝ่ายวิญญาณสำหรับ&lt;mark class=&quot;hl&quot;&gt;นักศึกษา&lt;/mark&gt;ในเชียงใหม่">A church home for <mark class="hl">university students</mark> in Chiang Mai.</h1>
       <p data-th="House219 คือคริสตจักรที่มีพระคริสต์เป็นศูนย์กลางสำหรับนักศึกษามหาวิทยาลัย เราพบกันทุกวันอาทิตย์ เวลา 16:00–18:00 น. ที่ Red Panda Cafe ตรงข้ามมหาวิทยาลัยเชียงใหม่">House219 is a Christ-centered church for university students. We meet Sundays, 4–6 pm, at Red Panda Cafe, across the street from Chiang Mai University.</p>
       <div class="btns">
-        <a class="btn" href="#visit" data-th="วางแผนมาเยี่ยม">Plan a visit</a>
+        <a class="btn pop" href="#visit" data-th="วางแผนมาเยี่ยม">Plan a visit</a>
         <a class="btn ghost" href="https://www.instagram.com/house2.19/" target="_blank" rel="noopener" data-th="ติดตามเราบน Instagram">Follow on Instagram</a>
       </div>
     </div>
-    <img class="heroimg" fetchpriority="high" src="images/worship-hero.webp" alt="Students worshiping with hands raised at House219" width="1400" height="788">
+    <div class="heroart reveal"><div class="heroclip"><img class="heroimg" fetchpriority="high" src="images/worship-hero.webp" alt="Students worshiping with hands raised at House219" width="1400" height="788"></div><span class="badge" data-th="อาทิตย์ 16:00 · ไอศกรีมฟรี">Sun 4pm · Free ice cream</span></div>
   </div>
 </section>
 
+<div class="ticker" aria-hidden="true"><div class="track"><span><b>✦</b>Sundays 4–6 pm</span><span><b>✦</b>Red Panda Cafe</span><span><b>✦</b>ทุกวันอาทิตย์ 16:00–18:00 น.</span><span><b>✦</b>Free ice cream</span><span><b>✦</b>Everyone welcome</span><span><b>✦</b>ยินดีต้อนรับทุกคน</span><span><b>✦</b>Sundays 4–6 pm</span><span><b>✦</b>Red Panda Cafe</span><span><b>✦</b>ทุกวันอาทิตย์ 16:00–18:00 น.</span><span><b>✦</b>Free ice cream</span><span><b>✦</b>Everyone welcome</span><span><b>✦</b>ยินดีต้อนรับทุกคน</span></div></div>
+
 <section class="verse" aria-label="Ephesians 2:19">
   <div class="wrap">
-    <blockquote data-th="ท่านไม่ใช่คนแปลกหน้าหรือคนต่างถิ่นอีกต่อไป แต่เป็นสมาชิกในครอบครัวของพระเจ้า">So then you are no longer strangers and foreigners, but you are fellow citizens with the saints and of the household of God.</blockquote>
+    <blockquote class="reveal" data-th-html="ท่านไม่ใช่คนแปลกหน้าหรือคนต่างถิ่นอีกต่อไป แต่เป็น&lt;mark class=&quot;hl&quot;&gt;สมาชิกในครอบครัวของพระเจ้า&lt;/mark&gt;">So then you are no longer strangers and foreigners, but you are fellow citizens with the saints and of the <mark class="hl">household of God</mark>.</blockquote>
     <cite data-th="เอเฟซัส 2:19 (ถอดความ)">Ephesians 2:19 (WEB)</cite>
   </div>
 </section>
@@ -213,21 +254,23 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap two">
     <div class="stack">
       <span class="eyebrow" data-th="เรื่องราวของเรา">Our story</span>
-      <h2 data-th="ทำไมต้อง House219">Why House219</h2>
+      <h2 class="reveal" data-th-html="ทำไมต้อง &lt;mark class=&quot;hl&quot;&gt;House219&lt;/mark&gt;">Why <mark class="hl">House219</mark></h2>
       <p data-th="ทุกปีมีนักศึกษาหลายพันคนย้ายมาเรียนมหาวิทยาลัยที่เชียงใหม่ หลายคนเติบโตมาในครอบครัวชาวพุทธ และแทบไม่เคยมีโอกาสได้ฟังเรื่องราวของพระเยซู">Every year thousands of students move to Chiang Mai for university. Many grew up in Buddhist homes and have had little chance to hear about Jesus.</p>
       <p data-th="House219 เริ่มต้นจากมิตรภาพที่เกิดขึ้นที่ Fusion Center และ Red Panda Cafe เราอยากเห็นนักศึกษาติดตามพระเยซูที่นี่ และนำข่าวประเสริฐกลับไปสู่ครอบครัวและบ้านเกิดของตน">House219 grew out of friendships formed at the Fusion Center and Red Panda Cafe. We want to see students follow Jesus here, then carry the good news home to their families and hometowns.</p>
     </div>
-    <div class="stat">
+    <div class="stat reveal">
       <strong>50,000</strong>
       <span data-th="นักศึกษามหาวิทยาลัยในละแวกนี้">college students in our neighborhood</span>
     </div>
   </div>
 </section>
 
+<div class="slide" aria-hidden="true"><div class="words"><span class="o">Identity</span><span class="f">✦</span><span class="f">Purpose</span><span class="y">✦</span><span class="o">Destiny</span><span class="f">✦</span><span class="f">อัตลักษณ์</span><span class="y">✦</span><span class="o">จุดมุ่งหมาย</span><span class="f">✦</span><span class="f">จุดหมายปลายทาง</span></div></div>
 <section class="band">
+  <svg class="bigmark" viewBox="0 0 418 486" aria-hidden="true"><path fill="#1FC8BE" d="M0 208 L94 135 L94 486 L0 486 Z M162 73 L256 0 L256 150 L418 255 L418 486 L324 486 L324 271 L162 166 Z M162 246 L256 307 L256 486 L162 486 Z"/></svg>
   <div class="wrap">
     <span class="eyebrow" data-th="สิ่งที่เราให้ความสำคัญ">What we care about</span>
-    <div class="three">
+    <div class="three reveal">
       <div>
         <h3 data-th="อัตลักษณ์">Identity</h3>
         <p data-th="รู้ว่าคุณเป็นใครในพระคริสต์">Know who you are in Christ.</p>
@@ -248,9 +291,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="stack">
       <span class="eyebrow" data-th="เมื่อคุณมา">When you come</span>
-      <h2 data-th="สิ่งที่คุณจะได้พบ">What to expect</h2>
+      <h2 class="reveal" data-th-html="สิ่งที่คุณจะ&lt;mark class=&quot;hl&quot;&gt;ได้พบ&lt;/mark&gt;">What to <mark class="hl">expect</mark></h2>
     </div>
-    <div class="four">
+    <div class="four reveal">
       <div class="card">
         <h3 data-th="นมัสการ">Worship</h3>
         <p data-th="นมัสการร่วมกันอย่างเรียบง่ายและจริงใจ">Simple, heartfelt worship together.</p>
@@ -276,7 +319,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap two">
     <div class="stack">
       <span class="eyebrow" data-th="มาเยี่ยมเรา">Visit</span>
-      <h2 data-th="มาหาเราที่ Red Panda">Find us at Red Panda</h2>
+      <h2 class="reveal" data-th-html="มาหาเราที่ &lt;mark class=&quot;hl&quot;&gt;Red Panda&lt;/mark&gt;">Find us at <mark class="hl">Red Panda</mark></h2>
       <dl>
         <dt data-th="ที่ไหน">Where</dt>
         <dd data-th="Red Panda Cafe ตรงข้ามมหาวิทยาลัยเชียงใหม่">Red Panda Cafe, across from Chiang Mai University</dd>
@@ -288,7 +331,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
         <a class="btn ghost" href="https://www.instagram.com/house2.19/" target="_blank" rel="noopener" data-th="ส่งข้อความทาง Instagram">Message us on Instagram</a>
       </div>
     </div>
-    <img class="photo" src="images/room.webp" alt="Sunday gathering at Red Panda Cafe" width="1400" height="788" loading="lazy">
+    <img class="photo reveal" src="images/room.webp" alt="Sunday gathering at Red Panda Cafe" width="1400" height="788" loading="lazy">
   </div>
 </section>
 
@@ -296,9 +339,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <div class="wrap">
     <div class="stack">
       <span class="eyebrow" data-th="ภาพบรรยากาศ">Photos</span>
-      <h2 data-th="ชีวิตที่ House219">Life at House219</h2>
+      <h2 class="reveal" data-th-html="ชีวิตที่ &lt;mark class=&quot;hl&quot;&gt;House219&lt;/mark&gt;">Life at <mark class="hl">House219</mark></h2>
     </div>
-    <div class="gal">
+    <div class="gal reveal">
       <img class="big" src="images/friends.webp" alt="Two friends hugging and smiling" loading="lazy">
       <img src="images/worship-crowd.webp" alt="Students standing in worship" loading="lazy">
       <img src="images/joy.webp" alt="A leader laughing and pointing upward" loading="lazy">
@@ -324,9 +367,12 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 (function(){
   var nodes = document.querySelectorAll('[data-th]');
   nodes.forEach(function(n){ n.setAttribute('data-en', n.textContent); });
+  var hnodes = document.querySelectorAll('[data-th-html]');
+  hnodes.forEach(function(n){ n.setAttribute('data-en-html', n.innerHTML); });
   function setLang(l){
     document.documentElement.lang = l;
     nodes.forEach(function(n){ n.textContent = n.getAttribute('data-' + l); });
+    hnodes.forEach(function(n){ n.innerHTML = n.getAttribute('data-' + l + '-html'); n.querySelectorAll('mark.hl').forEach(function(m){ m.classList.add('in'); }); });
     document.getElementById('lang-en').setAttribute('aria-pressed', String(l === 'en'));
     document.getElementById('lang-th').setAttribute('aria-pressed', String(l === 'th'));
     try { localStorage.setItem('h219-lang', l); } catch (e) {}
@@ -340,6 +386,26 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   var saved = null;
   try { saved = localStorage.getItem('h219-lang'); } catch (e) {}
   if (saved === 'th') setLang('th');
+
+  // motion: reveal on scroll, highlight wipe, scroll-linked movement
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!('IntersectionObserver' in window) || reduce) return;
+  document.documentElement.classList.add('js');
+  var io = new IntersectionObserver(function(es){
+    es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('in'); e.target.querySelectorAll && e.target.querySelectorAll('mark.hl').forEach(function(m){ m.classList.add('in'); }); io.unobserve(e.target); } });
+  }, {threshold: 0.15});
+  document.querySelectorAll('.reveal, mark.hl').forEach(function(el){ io.observe(el); });
+  var slide = document.querySelector('.slide'), words = slide && slide.querySelector('.words'), band = document.querySelector('.band'), hero = document.querySelector('.heroimg');
+  var ticking = false;
+  function onScroll(){
+    ticking = false;
+    var vh = window.innerHeight;
+    if (slide){ var r = slide.getBoundingClientRect(); var p = (vh - r.top) / (vh + r.height); p = Math.max(0, Math.min(1, p)); slide.style.setProperty('--sx', (p * (words.scrollWidth - slide.clientWidth + 80)).toFixed(1)); }
+    if (band){ var b = band.getBoundingClientRect(); band.style.setProperty('--rot', ((vh - b.top) * 0.04).toFixed(2)); }
+    if (hero){ var h = hero.getBoundingClientRect(); var z = Math.max(0, Math.min(1, -h.top / (h.height + 200) + 0.3)); hero.style.setProperty('--hz', z.toFixed(3)); }
+  }
+  window.addEventListener('scroll', function(){ if (!ticking){ ticking = true; requestAnimationFrame(onScroll); } }, {passive: true});
+  onScroll();
 })();
 </script>
 </body>
