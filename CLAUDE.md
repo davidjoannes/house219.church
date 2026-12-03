@@ -26,7 +26,7 @@ House219 is a church plant of Within Reach Global (WRG) for Thai university stud
 - Thai copy should be checked by a native speaker before going live.
 
 ## Look and feel
-- Colors (CSS variables at the top of `index.html`): turquoise `#1FC8BE` (--sky), sunny yellow `#FFC94D` (--pop, used for highlights and the main button), deep teal ink `#0D2B30` (--ink/--deep), light ground `#F4FBFA`. A dark-mode version is defined too.
+- Colors (CSS variables at the top of `index.html`): turquoise `#1FC8BE` (--sky), sunny yellow `#FFC94D` (--pop, used for highlights and the main button), deep teal ink `#0D2B30` (--ink/--deep), slate backgrounds (`#15191C` ground, `#1E2429` alternate sections, `#262E34` cards, `#0E1113` darkest bands). The site is dark slate for everyone; highlights are solid yellow with dark text.
 - Fonts: Bricolage Grotesque (big bold headings), Anuphan (body text, supports Thai), Space Mono (small uppercase labels).
 - Youthful elements: yellow highlighter on key words, the scrolling ticker band, the sideways-sliding "Identity · Purpose · Destiny" band, the rotating house mark, fade-in on scroll. All motion turns off for visitors who set "reduce motion".
 - Logo: David's house mark (slanted-top blocks) with HOUSE219 in wide-spaced caps. On the site the mark is turquoise. The vector logo files live in David's "WRG House219/Logo Final" folder, not in this repo.
