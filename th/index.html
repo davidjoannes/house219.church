@@ -192,11 +192,18 @@ html.js .reveal.in{opacity:1;transform:none}
 }
 
 
-.gal.carousel{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-bottom:4px;grid-auto-rows:auto}
+.gal.carousel{display:grid;grid-template-columns:none;grid-auto-flow:column dense;grid-template-rows:repeat(2,190px);grid-auto-columns:190px;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:none;padding-bottom:4px}
 .gal.carousel::-webkit-scrollbar{display:none}
-.gal.carousel>*{flex:0 0 clamp(260px,40vw,500px);width:clamp(260px,40vw,500px);min-width:0;aspect-ratio:16/10;height:auto;scroll-snap-align:start}
-@media (max-width:640px){.gal.carousel>*{flex-basis:82%;width:82%}}
-
+.gal.carousel>*{width:100%;height:100%;min-width:0;scroll-snap-align:start;cursor:zoom-in}
+.gal.carousel>.big{grid-column:span 2;grid-row:span 2}
+.gal.carousel>.wide{grid-column:span 2}
+@media (max-width:640px){.gal.carousel{grid-template-columns:none;grid-template-rows:repeat(2,140px);grid-auto-columns:140px;gap:10px}}
+.lightbox{position:fixed;inset:0;z-index:200;background:rgba(8,10,12,.94);display:flex;align-items:center;justify-content:center;padding:20px}
+.lightbox[hidden]{display:none}
+.lightbox img{max-width:min(1200px,92vw);max-height:84vh;border-radius:14px;display:block}
+.lightbox button{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--sky);background:rgba(21,25,28,.7);color:var(--sky);font-size:1.4rem;cursor:pointer}
+.lb-close{top:18px;right:18px}.lb-prev{left:18px;top:50%;transform:translateY(-50%)}.lb-next{right:18px;top:50%;transform:translateY(-50%)}
+.lb-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:.95rem}
 /* photo glitch: turquoise + yellow split slices on hover and when scrolled into view */
 .gwrap{position:relative;display:block;overflow:hidden}
 .gal .gwrap,.gwrap.photo{border-radius:16px}
@@ -516,33 +523,33 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
       <div class="insta-nav"><button type="button" id="life-prev" aria-label="Previous photos">&#8592;</button><button type="button" id="life-next" aria-label="Next photos">&#8594;</button></div>
     </div>
     <div class="gal carousel reveal" id="life-track">
-      <img data-glitch src="/images/friends.webp" alt="Two friends hugging and smiling" loading="lazy">
+      <img class="big" data-glitch src="/images/friends.webp" alt="Two friends hugging and smiling" loading="lazy">
       <img src="/images/life-joy03153.webp" alt="Students worshiping with hands raised" loading="lazy">
       <img src="/images/worship-crowd.webp" alt="Students standing in worship" loading="lazy">
-      <img src="/images/life-joy03252.webp" alt="Two leaders sharing a message together" loading="lazy">
+      <img class="wide" src="/images/life-joy03252.webp" alt="Two leaders sharing a message together" loading="lazy">
       <img data-glitch src="/images/joy.webp" alt="A leader laughing and pointing upward" loading="lazy">
       <img src="/images/life-joy03991.webp" alt="Friends gathering in the cafe lobby" loading="lazy">
-      <img src="/images/band.webp" alt="Students playing guitar and singing" loading="lazy">
-      <img src="/images/life-joy04413.webp" alt="Students playing guitars and singing" loading="lazy">
+      <img class="big" src="/images/band.webp" alt="Students playing guitar and singing" loading="lazy">
+      <img class="wide" src="/images/life-joy04413.webp" alt="Students playing guitars and singing" loading="lazy">
       <img src="/images/bible.webp" alt="A student reading her Bible" loading="lazy">
       <img src="/images/life-joy04647.webp" alt="A couple speaking to the room" loading="lazy">
-      <img src="/images/circle.webp" alt="Students talking together in a circle" loading="lazy">
+      <img class="big" src="/images/circle.webp" alt="Students talking together in a circle" loading="lazy">
       <img src="/images/life-band-wide.webp" alt="The band leading worship" loading="lazy">
       <img data-glitch src="/images/singer.webp" alt="A worship leader singing with the band" loading="lazy">
-      <img src="/images/life-chat-cap.webp" alt="Two friends laughing into a microphone" loading="lazy">
+      <img class="wide" src="/images/life-chat-cap.webp" alt="Two friends laughing into a microphone" loading="lazy">
       <img src="/images/life-duo-sing.webp" alt="Two students singing a duet" loading="lazy">
       <img src="/images/life-mingle.webp" alt="People catching up after the service" loading="lazy">
-      <img src="/images/life-pray-alone.webp" alt="Students bowing their heads in prayer" loading="lazy">
-      <img src="/images/life-prayer-circle.webp" alt="Students praying together" loading="lazy">
+      <img class="big" src="/images/life-pray-alone.webp" alt="Students bowing their heads in prayer" loading="lazy">
+      <img class="wide" src="/images/life-prayer-circle.webp" alt="Students praying together" loading="lazy">
       <img src="/images/life-smile-girl.webp" alt="A student smiling during the service" loading="lazy">
       <img src="/images/life-speaker.webp" alt="A speaker sharing his story" loading="lazy">
-      <img src="/images/life-talk-pair.webp" alt="Two friends listening together" loading="lazy">
+      <img class="big" src="/images/life-talk-pair.webp" alt="Two friends listening together" loading="lazy">
       <img src="/images/life-two-friends.webp" alt="Two friends sitting side by side" loading="lazy">
       <img src="/images/life-hands.webp" alt="Hands raised in worship" loading="lazy">
-      <img src="/images/life-laughing.webp" alt="Friends laughing together" loading="lazy">
+      <img class="wide" src="/images/life-laughing.webp" alt="Friends laughing together" loading="lazy">
       <img src="/images/life-praise.webp" alt="A student worshiping with hands raised" loading="lazy">
       <img src="/images/life-room.webp" alt="The room gathered for a Sunday service" loading="lazy">
-      <img src="/images/life-talk.webp" alt="Two students talking at a table" loading="lazy">
+      <img class="big" src="/images/life-talk.webp" alt="Two students talking at a table" loading="lazy">
     </div>
   </div>
 </section>
@@ -563,6 +570,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 
 </main>
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <img id="lb-img" alt="">
+  <button type="button" class="lb-close" id="lb-close" aria-label="Close">&#10005;</button>
+  <button type="button" class="lb-prev" id="lb-prev" aria-label="Previous photo">&#8592;</button>
+  <button type="button" class="lb-next" id="lb-next" aria-label="Next photo">&#8594;</button>
+  <p class="lb-cap" id="lb-cap"></p>
+</div>
+
 
 <footer>
   <div class="wrap">
@@ -613,6 +628,20 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     function step(d){ t.scrollBy({left: d * t.clientWidth * 0.8, behavior: 'smooth'}); }
     document.getElementById('life-prev').addEventListener('click', function(){ step(-1); });
     document.getElementById('life-next').addEventListener('click', function(){ step(1); }); })();
+  (function(){ var t = document.getElementById('life-track'), lb = document.getElementById('lightbox'), im = document.getElementById('lb-img'), cap = document.getElementById('lb-cap'); if (!t || !lb) return;
+    var pics = Array.prototype.slice.call(t.querySelectorAll('img')), cur = 0, last = null;
+    function show(i){ cur = (i + pics.length) % pics.length; im.src = pics[cur].getAttribute('src'); im.alt = pics[cur].alt; cap.textContent = pics[cur].alt; }
+    function open(i){ last = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); }
+    function close(){ lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
+    t.addEventListener('click', function(e){ var w = e.target.closest('#life-track > *'); if (!w) return; var img = w.tagName === 'IMG' ? w : w.querySelector('img'); var i = pics.indexOf(img); if (i > -1) open(i); });
+    document.getElementById('lb-close').addEventListener('click', close);
+    document.getElementById('lb-prev').addEventListener('click', function(){ show(cur - 1); });
+    document.getElementById('lb-next').addEventListener('click', function(){ show(cur + 1); });
+    lb.addEventListener('click', function(e){ if (e.target === lb) close(); });
+    document.addEventListener('keydown', function(e){ if (lb.hidden) return; if (e.key === 'Escape') close(); if (e.key === 'ArrowLeft') show(cur - 1); if (e.key === 'ArrowRight') show(cur + 1); });
+    var sx = null; lb.addEventListener('touchstart', function(e){ sx = e.touches[0].clientX; }, {passive: true});
+    lb.addEventListener('touchend', function(e){ if (sx === null) return; var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) show(cur + (dx < 0 ? 1 : -1)); sx = null; });
+  })();
   // two random gallery photos in black and white (color returns on hover)
   (function(){ var items = Array.prototype.slice.call(document.querySelectorAll('.gal > *'));
     for (var k = 0; k < 2 && items.length; k++){ var el = items.splice(Math.floor(Math.random() * items.length), 1)[0]; el.classList.add('bw'); } })();
