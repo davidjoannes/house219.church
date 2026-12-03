@@ -170,6 +170,8 @@ html.js .reveal.in{opacity:1;transform:none}
 @keyframes gsplitA{0%,100%{opacity:0;transform:none;clip-path:inset(0)}10%{opacity:.9;transform:translateX(-14px);clip-path:inset(8% 0 62% 0)}30%{opacity:.9;transform:translateX(10px);clip-path:inset(55% 0 20% 0)}50%{opacity:.9;transform:translateX(-8px);clip-path:inset(30% 0 45% 0)}70%{opacity:.8;transform:translateX(16px);clip-path:inset(78% 0 4% 0)}90%{opacity:0}}
 @keyframes gsplitB{0%,100%{opacity:0;transform:none;clip-path:inset(0)}15%{opacity:.85;transform:translateX(12px);clip-path:inset(40% 0 38% 0)}35%{opacity:.85;transform:translateX(-10px);clip-path:inset(4% 0 80% 0)}55%{opacity:.85;transform:translateX(14px);clip-path:inset(66% 0 12% 0)}75%{opacity:.7;transform:translateX(-6px);clip-path:inset(20% 0 60% 0)}90%{opacity:0}}
 @media (prefers-reduced-motion: reduce){.gwrap.glitching>img,.gwrap.glitching::before,.gwrap.glitching::after{animation:none}}
+.gal .bw img,.gal img.bw{filter:grayscale(1) contrast(1.08);transition:filter .5s ease,transform .5s ease}
+.gal .bw:hover img,.gal img.bw:hover{filter:none}
 /* give */
 ul.needs{margin:0;padding:0;list-style:none;display:grid;gap:10px}
 ul.needs li{display:flex;gap:12px;align-items:baseline}
@@ -498,6 +500,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   function menu(open){ nav.classList.toggle('open', open); burger.setAttribute('aria-expanded', String(open)); }
   burger.addEventListener('click', function(){ menu(!nav.classList.contains('open')); });
   nav.addEventListener('click', function(e){ if (e.target.closest('a')) menu(false); });
+  // two random gallery photos in black and white (color returns on hover)
+  (function(){ var items = Array.prototype.slice.call(document.querySelectorAll('.gal > *'));
+    for (var k = 0; k < 2 && items.length; k++){ var el = items.splice(Math.floor(Math.random() * items.length), 1)[0]; el.classList.add('bw'); } })();
   var saved = null;
   try { saved = localStorage.getItem('h219-lang'); } catch (e) {}
   if (saved === 'th') setLang('th');
