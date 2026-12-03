@@ -248,6 +248,17 @@ details.art .ref{display:block;margin-top:8px}
   .values{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 
+.insta{background:var(--panel)}
+.insta-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.insta-nav{display:flex;gap:10px}
+.insta-nav button{width:46px;height:46px;border-radius:50%;border:2px solid var(--sky);background:none;color:var(--sky);font-size:1.3rem;cursor:pointer}
+.insta-nav button:hover{background:var(--sky);color:var(--ground)}
+.insta-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding:28px 2px 8px;scrollbar-width:none}
+.insta-track::-webkit-scrollbar{display:none}
+.insta-track a{flex:0 0 clamp(200px,26vw,260px);scroll-snap-align:start;border-radius:16px;overflow:hidden;background:var(--card);transition:transform .25s}
+.insta-track a:hover{transform:translateY(-4px)}
+.insta-track img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}
+.insta-more{margin-top:18px}
 footer{background:var(--deep);color:var(--muted);padding:40px 0;font-size:.95rem}
 footer a{color:var(--sky)}
 .social{display:flex;align-items:center;gap:14px}
@@ -506,17 +517,48 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   </div>
 </section>
 
+<section id="instagram" class="insta" hidden>
+  <div class="wrap">
+    <div class="insta-head">
+      <div class="stack">
+        <span class="eyebrow" data-th="อินสตาแกรม">Instagram</span>
+        <h2 class="reveal" data-th-html="โพสต์ &lt;mark class=&quot;hl&quot;&gt;ล่าสุด&lt;/mark&gt;">Recent <mark class="hl">posts</mark></h2>
+      </div>
+      <div class="insta-nav"><button type="button" id="ig-prev" aria-label="Previous posts">&#8592;</button><button type="button" id="ig-next" aria-label="Next posts">&#8594;</button></div>
+    </div>
+    <div class="insta-track" id="ig-track"></div>
+    <p class="insta-more"><a href="https://www.instagram.com/house219.church/" target="_blank" rel="noopener" data-th="ติดตาม @house219.church บนอินสตาแกรม">Follow @house219.church on Instagram</a></p>
+  </div>
+</section>
+
 
 </main>
 
 <footer>
   <div class="wrap">
-    <p class="social">House219 <a class="ig" href="https://www.instagram.com/house219.church/" target="_blank" rel="noopener" aria-label="House219 on Instagram"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg><span>@house219.church</span></a></p>
+    <p class="social">House219 <a class="ig" href="https://www.instagram.com/house219.church/" target="_blank" rel="noopener" aria-label="House219 on Instagram"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.6" fill="currentColor"/></svg><span>@house219.church</span></a><a class="ig" href="https://www.facebook.com/profile.php?id=61596972236937" target="_blank" rel="noopener" aria-label="House219 on Facebook"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.6c0-.9.3-1.5 1.5-1.5h1.5V4.4c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.4H8v3h2.6V21z"/></svg><span>Facebook</span></a></p>
     <p style="font-size:.85rem"><a href="https://withinreachglobal.org/project-thai-campus-church" target="_blank" rel="noopener" data-th="คริสตจักรที่ก่อตั้งโดย Within Reach Global">A church plant of Within Reach Global</a></p>
   </div>
 </footer>
 
 <script>
+// Instagram recent posts: shows posts from instagram.json whose time has come, newest first
+(function(){
+  var sec = document.getElementById('instagram'), track = document.getElementById('ig-track');
+  fetch('/instagram.json', {cache: 'no-cache'}).then(function(r){ return r.json(); }).then(function(list){
+    var now = Date.now();
+    var live = list.filter(function(p){ return Date.parse(p.t) <= now; }).sort(function(a, b){ return Date.parse(b.t) - Date.parse(a.t); }).slice(0, 12);
+    if (!live.length) return;
+    live.forEach(function(p){
+      var a = document.createElement('a'); a.href = p.url || 'https://www.instagram.com/house219.church/'; a.target = '_blank'; a.rel = 'noopener';
+      var img = document.createElement('img'); img.src = '/' + p.img; img.alt = p.alt; img.loading = 'lazy'; a.appendChild(img); track.appendChild(a);
+    });
+    sec.hidden = false;
+    function step(d){ track.scrollBy({left: d * track.clientWidth * 0.8, behavior: 'smooth'}); }
+    document.getElementById('ig-prev').addEventListener('click', function(){ step(-1); });
+    document.getElementById('ig-next').addEventListener('click', function(){ step(1); });
+  }).catch(function(){});
+})();
 (function(){
   var nodes = document.querySelectorAll('[data-th]');
   nodes.forEach(function(n){ if (!n.hasAttribute('data-en')) n.setAttribute('data-en', n.textContent); });
