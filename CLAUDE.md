@@ -1,0 +1,37 @@
+# House219 website — guide for anyone editing (and their Claude)
+
+House219 is a church plant of Within Reach Global (WRG) for Thai university students in Chiang Mai. This repo is the live site at https://house219.church.
+
+## How publishing works
+- The site is a single static page (`index.html`) hosted on GitHub Pages from the `main` branch.
+- Anything saved (committed and pushed) to `main` goes live on house219.church within a minute or two. Check the page on a phone and a laptop after every change.
+- Do not delete or edit `CNAME` — it keeps the house219.church domain connected.
+- Ask David Joannes before big changes to the design, the name, or the logo.
+
+## Who the site is for
+- Students and visitors, not donors. Write to the visitor ("you"), not about the church ("our vision, our mission").
+- No fundraising or donation content. The only WRG link is the small footer link to withinreachglobal.org/project-thai-campus-church, worded "A church plant of Within Reach Global" (never "a WRG project").
+- Tone: warm, inviting, youthful, simple. Themes: belonging and community; Identity, Purpose, Destiny.
+
+## Facts to keep consistent
+- Name: **House219** — one word, no colon or space (the Instagram handle is @house2.19). The name comes from Ephesians 2:19.
+- Meets **Sundays, 4–6 pm** at **Red Panda Cafe**, 100 70-71 Huay Kaew Rd, in front of Chiang Mai University (CMU). Free ice cream after the service.
+- Map button links straight to https://maps.app.goo.gl/kydpeEmPuFSHrFXv5
+- Instagram: https://www.instagram.com/house2.19/
+
+## Languages
+- English and Thai on every piece of text. The page opens in English; the EN/ไทย toggle switches language.
+- Plain text: put English in the element and Thai in a `data-th="..."` attribute.
+- Text containing a highlight (`<mark class="hl">`): put the Thai HTML in `data-th-html="..."` (escape `<` `>` `"` as `&lt;` `&gt;` `&quot;`).
+- Thai copy should be checked by a native speaker before going live.
+
+## Look and feel
+- Colors (CSS variables at the top of `index.html`): turquoise `#1FC8BE` (--sky), sunny yellow `#FFC94D` (--pop, used for highlights and the main button), deep teal ink `#0D2B30` (--ink/--deep), light ground `#F4FBFA`. A dark-mode version is defined too.
+- Fonts: Bricolage Grotesque (big bold headings), Anuphan (body text, supports Thai), Space Mono (small uppercase labels).
+- Youthful elements: yellow highlighter on key words, the scrolling ticker band, the sideways-sliding "Identity · Purpose · Destiny" band, the rotating house mark, fade-in on scroll. All motion turns off for visitors who set "reduce motion".
+- Logo: David's house mark (slanted-top blocks) with HOUSE219 in wide-spaced caps. On the site the mark is turquoise. The vector logo files live in David's "WRG House219/Logo Final" folder, not in this repo.
+
+## Photos
+- Use landscape photos on the site (not portrait), brightened and compressed. Save as `.webp` in `images/`, about 700–1200 px wide and well under 300 KB each so the page stays fast.
+- Every photo needs a short `alt` description.
+- `og-image.jpg` (1200×630) is the preview image when the link is shared on social media.
