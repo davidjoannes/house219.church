@@ -203,7 +203,6 @@ html.js .reveal.in{opacity:1;transform:none}
 .lightbox img{max-width:min(1200px,92vw);max-height:84vh;border-radius:14px;display:block}
 .lightbox button{position:absolute;width:52px;height:52px;border-radius:50%;border:2px solid var(--sky);background:rgba(21,25,28,.7);color:var(--sky);font-size:1.4rem;cursor:pointer}
 .lb-close{top:18px;right:18px}.lb-prev{left:18px;top:50%;transform:translateY(-50%)}.lb-next{right:18px;top:50%;transform:translateY(-50%)}
-.lb-cap{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--muted);font-size:.95rem}
 /* photo glitch: turquoise + yellow split slices on hover and when scrolled into view */
 .gwrap{position:relative;display:block;overflow:hidden}
 .gal .gwrap,.gwrap.photo{border-radius:16px}
@@ -575,7 +574,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
   <button type="button" class="lb-close" id="lb-close" aria-label="Close">&#10005;</button>
   <button type="button" class="lb-prev" id="lb-prev" aria-label="Previous photo">&#8592;</button>
   <button type="button" class="lb-next" id="lb-next" aria-label="Next photo">&#8594;</button>
-  <p class="lb-cap" id="lb-cap"></p>
 </div>
 
 
@@ -628,9 +626,9 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     function step(d){ t.scrollBy({left: d * t.clientWidth * 0.8, behavior: 'smooth'}); }
     document.getElementById('life-prev').addEventListener('click', function(){ step(-1); });
     document.getElementById('life-next').addEventListener('click', function(){ step(1); }); })();
-  (function(){ var t = document.getElementById('life-track'), lb = document.getElementById('lightbox'), im = document.getElementById('lb-img'), cap = document.getElementById('lb-cap'); if (!t || !lb) return;
+  (function(){ var t = document.getElementById('life-track'), lb = document.getElementById('lightbox'), im = document.getElementById('lb-img'); if (!t || !lb) return;
     var pics = Array.prototype.slice.call(t.querySelectorAll('img')), cur = 0, last = null;
-    function show(i){ cur = (i + pics.length) % pics.length; im.src = pics[cur].getAttribute('src'); im.alt = pics[cur].alt; cap.textContent = pics[cur].alt; }
+    function show(i){ cur = (i + pics.length) % pics.length; im.src = pics[cur].getAttribute('src'); im.alt = pics[cur].alt; }
     function open(i){ last = document.activeElement; show(i); lb.hidden = false; document.body.style.overflow = 'hidden'; document.getElementById('lb-close').focus(); }
     function close(){ lb.hidden = true; document.body.style.overflow = ''; if (last) last.focus(); }
     t.addEventListener('click', function(e){ var w = e.target.closest('#life-track > *'); if (!w) return; var img = w.tagName === 'IMG' ? w : w.querySelector('img'); var i = pics.indexOf(img); if (i > -1) open(i); });
